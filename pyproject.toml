@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aerographite"
-version = "1.0.1"
+version = "1.0.3"
 authors = [
   { name="Alice Sell", email="alice@alicela1n.space" },
 ]
@@ -40,5 +40,5 @@ aerographite = "src/aerographite"
 aerographite = "aerographite:main"
 
 [project.urls]
-Homepage = "https://gitlab.com/alicela1n/aerographite"
-Issues = "https://gitlab.com/alicela1n/aerographite/issues"
+Homepage = "https://github.com/alicela1n/aerographite"
+Issues = "https://github.com/alicela1n/aerographite/issues"
