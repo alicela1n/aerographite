@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aerographite"
-version = "1.0.3"
+version = "1.0.4"
 authors = [
   { name="Alice Sell", email="alice@alicela1n.space" },
 ]
@@ -22,7 +22,7 @@ license-files = ["LICEN[CS]E*"]
 dependencies = [
     "feedgen",
     "marko",
-    "python-frontmatter",
+    "python-frontmatter <= 1.2.0",
     "python-liquid",
     "pygments",
     "pyyaml"
