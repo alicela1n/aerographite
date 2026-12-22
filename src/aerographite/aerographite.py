@@ -45,7 +45,7 @@ def generate_index_page(index_page_title, site_directory, templates_directory, o
         print(f"Generating {output_directory}/index.html")
         output_file.write(template.render(page_title=index_page_title,index_body=index_body,))
 
-# generate_html_pages(): Produce the HTML pages out of markdown files that will make up the site
+# generate_html_pages(): Produce the HTML pages out of markdown and html files that will make up the site
 def generate_html_pages(site_directory, templates_directory, output_directory):
     env = Environment(loader=FileSystemLoader(f"{site_directory}/{templates_directory}/"))
 
@@ -68,6 +68,26 @@ def generate_html_pages(site_directory, templates_directory, output_directory):
                 template = env.get_template(f"{page_name}.html")
             else:
                 template = env.get_template("page.html")
+
+            with open(f"{output_directory}/{page_name}/index.html", "w") as output_file:
+                print(f"Generating {output_directory}/{page_name}/index.html")
+                output_file.write(template.render(page_title=page_name, page_body=page_body,))
+
+    page_files = Path(site_directory).glob("*.html")
+    for page in page_files:
+        with open(page, "r") as html_file:
+            page_body = html_file.read()
+            page_name = str(page.with_suffix(''))
+            page_name = page_name.split('/')[-1]
+
+        if not page_name == "index": #
+            if os.path.exists(f"{site_directory}/{templates_directory}/{page_name}.html"):
+                template = env.get_template(f"{page_name}.html")
+            else:
+                template = env.get_template("page.html")
+
+            if not os.path.exists(f"{output_directory}/{page_name}"):
+                os.makedirs(f"{output_directory}/{page_name}")
 
             with open(f"{output_directory}/{page_name}/index.html", "w") as output_file:
                 print(f"Generating {output_directory}/{page_name}/index.html")
